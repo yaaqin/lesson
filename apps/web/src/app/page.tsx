@@ -85,7 +85,7 @@ export default function Home() {
           </p>
 
           {/* Subject selector */}
-          <div className="grid w-full max-w-lg grid-cols-3 gap-3">
+          <div className="grid w-full max-w-2xl grid-cols-2 gap-3 sm:grid-cols-4">
             <Link
               href="/belajar"
               className="flex flex-col items-center gap-1.5 rounded-2xl border-2 border-blue-600 bg-white px-2 py-5 sm:px-4 shadow-sm transition-colors dark:border-blue-500 dark:bg-zinc-900"
@@ -116,6 +116,18 @@ export default function Home() {
               </span>
               <span className="text-xs text-emerald-600 dark:text-emerald-400">
                 JavaScript
+              </span>
+            </Link>
+            <Link
+              href="/belajar/logika"
+              className="flex flex-col items-center gap-1.5 rounded-2xl border-2 border-violet-500 bg-white px-2 py-5 sm:px-4 shadow-sm transition-colors hover:bg-violet-50 dark:border-violet-400 dark:bg-zinc-900 dark:hover:bg-violet-500/10"
+            >
+              <span className="text-2xl">🧩</span>
+              <span className="font-semibold text-black dark:text-zinc-50">
+                Logika
+              </span>
+              <span className="text-xs text-violet-600 dark:text-violet-400">
+                Pola → kuantum
               </span>
             </Link>
           </div>

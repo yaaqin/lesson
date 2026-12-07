@@ -482,6 +482,7 @@ function RegularView({
         )}
         <QuestionPrompt
           prompt={currentQuestion.prompt}
+          textOptions={hasTextOptions(currentQuestion.options)}
           className={
             isPuzzle
               ? "text-center text-base text-zinc-600 dark:text-zinc-400"
@@ -618,6 +619,7 @@ function ExamView({
         )}
         <QuestionPrompt
           prompt={q.prompt}
+          textOptions={hasTextOptions(q.options)}
           className={
             isEssay
               ? "text-center text-2xl font-semibold tracking-tight text-black sm:text-4xl dark:text-zinc-50"

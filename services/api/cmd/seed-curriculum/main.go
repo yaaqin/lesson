@@ -16,7 +16,8 @@ import (
 )
 
 // Seed konten kurikulum: tier matematika (SD, SMP, SMK/SMA, Kampus) + tier
-// Coding Dasar (coding.go, subject 'coding'). Awalnya 3 tier, masing-masing 1 batch,
+// Coding Dasar (coding.go, subject 'coding') + tier Latihan Logika (logika.go,
+// subject 'logika'). Awalnya 3 tier, masing-masing 1 batch,
 // 5 challenge biasa + 1 challenge ujian, soal digenerate procedural (bukan
 // hardcoded) biar variatif tiap kali database di-reset dari nol.
 //
@@ -71,7 +72,7 @@ func main() {
 	}
 	defer pool.Close()
 
-	tiers := []tierSpec{sdTierSpec(), smpTierSpec(), smkTierSpec(), kampusTierSpec(), codingTierSpec()}
+	tiers := []tierSpec{sdTierSpec(), smpTierSpec(), smkTierSpec(), kampusTierSpec(), codingTierSpec(), logikaTierSpec()}
 
 	for tierOrder, tier := range tiers {
 		if tier.orderIndex != 0 {

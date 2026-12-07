@@ -13,10 +13,12 @@ type Tier struct {
 }
 
 // Pelajaran (tiers.subject, migrations/0015). SubjectMath = default semua tier
-// lama; SubjectCoding = Coding Dasar (JavaScript), opsi PG-nya berupa teks.
+// lama; SubjectCoding = Coding Dasar (JavaScript), opsi PG-nya berupa teks;
+// SubjectLogic = Latihan Logika (pola, deduksi, algoritma), opsinya juga teks.
 const (
 	SubjectMath   = "matematika"
 	SubjectCoding = "coding"
+	SubjectLogic  = "logika"
 )
 
 type Batch struct {

@@ -2,7 +2,7 @@ import { useMutation, useQueries, useQuery, useQueryClient } from "@tanstack/rea
 import { publicApi, privateApi } from "@/lib/http";
 import type { SecurityEvent } from "@/hooks/use-security-event-reporter";
 
-export type Subject = "matematika" | "coding";
+export type Subject = "matematika" | "coding" | "logika";
 export type Tier = { id: string; code: string; name: string; usesBatch: boolean; subject: Subject };
 export type Batch = { id: string; name: string };
 export type Category = { id: string; code: string; name: string };

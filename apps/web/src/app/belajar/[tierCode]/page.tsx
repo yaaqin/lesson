@@ -14,6 +14,13 @@ import {
   TIER_LEADERBOARD_CODES,
 } from "@/hooks/use-curriculum";
 import { BackButton } from "@/components/back-button";
+import type { Subject } from "@/hooks/use-curriculum";
+
+const SUBJECT_HOME: Record<Subject, { href: string; label: string }> = {
+  matematika: { href: "/belajar", label: "Ganti jenjang" },
+  coding: { href: "/coding", label: "Kembali ke Coding" },
+  logika: { href: "/", label: "Ganti pelajaran" },
+};
 
 export default function TierBatchPage() {
   const router = useRouter();
@@ -31,8 +38,10 @@ export default function TierBatchPage() {
   const tiersQuery = useTiersQuery("all");
   const tier = tiersQuery.data?.find((t) => t.code === params.tierCode);
   const usesBatch = tier?.usesBatch ?? true;
-  // Kuis coding diakses dari hub /coding, bukan picker jenjang matematika.
-  const homeHref = tier?.subject === "coding" ? "/coding" : "/belajar";
+  // Tier non-matematika gak lewat picker jenjang: kuis coding dari hub /coding,
+  // Latihan Logika langsung dari pilihan pelajaran di landing page.
+  const home = SUBJECT_HOME[tier?.subject ?? "matematika"];
+  const homeHref = home.href;
 
   const batchesQuery = useBatchesQuery(params.tierCode);
   const batches = usesBatch ? batchesQuery.data : undefined;
@@ -72,7 +81,7 @@ export default function TierBatchPage() {
       <main className="mx-auto flex w-full max-w-3xl flex-1 flex-col gap-8 px-6 py-8">
         <div className="flex flex-col gap-1">
           <div className="-ml-2 flex items-center gap-1">
-            <BackButton href={homeHref} label={tier?.subject === "coding" ? "Kembali ke Coding" : "Ganti jenjang"} />
+            <BackButton href={homeHref} label={home.label} />
             <h1 className="text-2xl font-semibold tracking-tight text-black dark:text-zinc-50">{tier?.name ?? params.tierCode.toUpperCase()}</h1>
             {TIER_LEADERBOARD_CODES.includes(params.tierCode) && (
               <Link

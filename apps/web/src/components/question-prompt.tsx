@@ -32,7 +32,9 @@ function InlineText({ text }: { text: string }) {
 export function CodeBlock({ code, compact = false }: { code: string; compact?: boolean }) {
   return (
     <pre
-      className={`overflow-x-auto rounded-xl bg-zinc-900 text-left font-mono text-zinc-100 dark:bg-zinc-950 dark:ring-1 dark:ring-white/[.1] ${
+      // Di HP baris panjang dibungkus (pre-wrap tetep jaga indentasi) biar
+      // soal kayak pernyataan jujur/bohong kebaca utuh tanpa geser samping.
+      className={`max-w-full overflow-x-auto rounded-xl bg-zinc-900 text-left font-mono break-words whitespace-pre-wrap text-zinc-100 sm:whitespace-pre dark:bg-zinc-950 dark:ring-1 dark:ring-white/[.1] ${
         compact ? "mt-1 px-3 py-2 text-xs" : "px-4 py-3 text-sm sm:text-base"
       }`}
     >
@@ -42,9 +44,26 @@ export function CodeBlock({ code, compact = false }: { code: string; compact?: b
 }
 
 // className = kelas heading prompt matematika (beda-beda per tampilan). Prompt
-// yang ada kodenya pakai heading lebih kecil + blok kode di bawahnya.
-export function QuestionPrompt({ prompt, className }: { prompt: string; className: string }) {
+// yang ada kodenya pakai heading lebih kecil + blok kode di bawahnya. textOptions
+// = soal ber-opsi teks (coding/logika): prompt-nya kalimat, bukan "12 + 7", jadi
+// tanpa blok kode pun tetep pakai heading kecil biar gak raksasa.
+export function QuestionPrompt({
+  prompt,
+  className,
+  textOptions = false,
+}: {
+  prompt: string;
+  className: string;
+  textOptions?: boolean;
+}) {
   const { text, code } = splitPrompt(prompt);
+  if (code === null && textOptions) {
+    return (
+      <h2 className="text-xl font-semibold tracking-tight text-black dark:text-zinc-50">
+        <InlineText text={text} />
+      </h2>
+    );
+  }
   if (code === null) {
     return (
       <h2 className={className}>
@@ -53,7 +72,7 @@ export function QuestionPrompt({ prompt, className }: { prompt: string; classNam
     );
   }
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex w-full min-w-0 flex-col gap-3">
       <h2 className="text-lg font-semibold tracking-tight text-black dark:text-zinc-50">
         <InlineText text={text} />
       </h2>
