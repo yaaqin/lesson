@@ -79,6 +79,7 @@ func (s *Server) routes() {
 	registerAuthRoutes(api, s)        // shared: dipakai userApp & dashboard (login/register akun)
 	registerAppRoutes(api, s)         // dipakai apps/web (userApp / end-user)
 	registerCourseRoutes(api, s)      // apps/web Course Coding Dasar (materi + latihan, tanpa nyawa)
+	registerLogikaRoutes(api, s)      // apps/web materi belajar Latihan Logika
 	registerRumusRoutes(api, s)       // apps/web game Logika "Rumus" (soal di-generate server, tanpa nyawa)
 	registerMultiplayerRoutes(api, s) // apps/web mode main bareng (WebSocket)
 	registerOrgRoutes(api, s)         // dipakai apps/dashboard -> /org (organization owner/admin/teacher)

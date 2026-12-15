@@ -116,6 +116,10 @@ func main() {
 		}
 	}
 
+	if err := seedLogikaMaterials(ctx, pool); err != nil {
+		log.Fatalf("materi logika: %v", err)
+	}
+
 	fmt.Println("\nSeed kurikulum selesai.")
 }
 

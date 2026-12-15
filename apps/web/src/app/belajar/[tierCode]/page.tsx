@@ -14,6 +14,7 @@ import {
   TIER_LEADERBOARD_CODES,
 } from "@/hooks/use-curriculum";
 import { BackButton } from "@/components/back-button";
+import { LogikaTabs } from "@/components/logika-tabs";
 import type { Subject } from "@/hooks/use-curriculum";
 
 const SUBJECT_HOME: Record<Subject, { href: string; label: string }> = {
@@ -93,6 +94,8 @@ export default function TierBatchPage() {
             )}
           </div>
         </div>
+
+        {params.tierCode === "logika" && <LogikaTabs active="soal" />}
 
         {params.tierCode === "logika" && (
           <Link

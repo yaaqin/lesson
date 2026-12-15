@@ -33,7 +33,17 @@ export function RichText({ text }: { text: string }) {
   );
 }
 
-export function CourseCode({ code, output, title }: { code: string; output?: string; title?: string }) {
+export function CourseCode({
+  code,
+  output,
+  title,
+  outputLabel = "Output",
+}: {
+  code: string;
+  output?: string;
+  title?: string;
+  outputLabel?: string;
+}) {
   return (
     <div className="overflow-hidden rounded-xl bg-zinc-900 dark:bg-zinc-950 dark:ring-1 dark:ring-white/[.1]">
       {title && (
@@ -44,7 +54,7 @@ export function CourseCode({ code, output, title }: { code: string; output?: str
       </pre>
       {output && (
         <div className="border-t border-white/[.08] px-4 py-3">
-          <div className="mb-1 text-[10px] font-semibold tracking-wide text-zinc-500 uppercase">Output</div>
+          <div className="mb-1 text-[10px] font-semibold tracking-wide text-zinc-500 uppercase">{outputLabel}</div>
           <pre className="overflow-x-auto font-mono text-sm text-emerald-400">{output}</pre>
         </div>
       )}
@@ -52,7 +62,7 @@ export function CourseCode({ code, output, title }: { code: string; output?: str
   );
 }
 
-function Block({ block }: { block: MaterialBlock }) {
+function Block({ block, outputLabel }: { block: MaterialBlock; outputLabel?: string }) {
   switch (block.type) {
     case "heading":
       return (
@@ -81,7 +91,7 @@ function Block({ block }: { block: MaterialBlock }) {
               </p>
             )}
           </div>
-          <CourseCode code={block.code} output={block.output} />
+          <CourseCode code={block.code} output={block.output} outputLabel={outputLabel} />
         </div>
       );
     case "tip":
@@ -131,11 +141,13 @@ function Block({ block }: { block: MaterialBlock }) {
   }
 }
 
-export function CourseMaterial({ blocks }: { blocks: MaterialBlock[] }) {
+// outputLabel: label hasil di blok contoh -- Course pakai "Output" (output
+// kode), materi Logika pakai "Jawaban" (blok contoh = soal + pembahasan).
+export function CourseMaterial({ blocks, outputLabel }: { blocks: MaterialBlock[]; outputLabel?: string }) {
   return (
     <div className="flex flex-col gap-4">
       {blocks.map((block, i) => (
-        <Block key={i} block={block} />
+        <Block key={i} block={block} outputLabel={outputLabel} />
       ))}
     </div>
   );
