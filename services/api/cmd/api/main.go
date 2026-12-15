@@ -13,6 +13,7 @@ import (
 	"lesson/api/internal/curriculumsvc"
 	"lesson/api/internal/httpserver"
 	"lesson/api/internal/multiplayer"
+	"lesson/api/internal/rumussvc"
 )
 
 func main() {
@@ -31,8 +32,9 @@ func main() {
 	})
 	curriculum := curriculumsvc.NewService(db)
 	course := coursesvc.NewService(db)
+	rumus := rumussvc.NewService(db)
 	mp := multiplayer.NewHub(curriculum)
-	srv := httpserver.New(db, auth, curriculum, course, mp, cfg.AllowedOrigins, cfg.WebAppURL)
+	srv := httpserver.New(db, auth, curriculum, course, rumus, mp, cfg.AllowedOrigins, cfg.WebAppURL)
 
 	log.Printf("api listening on :%s", cfg.Port)
 	if err := http.ListenAndServe(":"+cfg.Port, srv.Handler()); err != nil {

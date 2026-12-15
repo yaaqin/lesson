@@ -94,6 +94,22 @@ export default function TierBatchPage() {
           </div>
         </div>
 
+        {params.tierCode === "logika" && (
+          <Link
+            href="/logika/rumus"
+            className="flex items-center gap-4 rounded-2xl border-2 border-violet-500 bg-white px-5 py-4 transition-colors hover:bg-violet-50 dark:border-violet-400 dark:bg-zinc-900 dark:hover:bg-violet-500/10"
+          >
+            <span className="text-3xl">🧮</span>
+            <span className="flex flex-1 flex-col gap-0.5">
+              <span className="font-semibold text-black dark:text-zinc-50">Game Rumus</span>
+              <span className="text-sm text-zinc-500 dark:text-zinc-400">
+                Tebak operasi atau tebak angka biar rumusnya pas target. Tanpa nyawa.
+              </span>
+            </span>
+            <span className="text-sm font-medium text-violet-600 dark:text-violet-400">Main →</span>
+          </Link>
+        )}
+
         {usesBatch ? (
           <>
             {challengesQuery.isLoading && (
